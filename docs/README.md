@@ -28,7 +28,7 @@ ps -p 1 -o comm=
 
 | Model | Board ID | Fans (AUTO/MAX + RPM) | Keyboard RGB |
 |---|---|---|---|
-| Victus 16-s1000 | 8C9C | yes (needs [betel-wmi-management](https://github.com/lustryrose882/betel-wmi-management)) | yes (same driver) |
+| Victus 16-s1000 | 8C9C | yes (needs [betel-wmi-management](https://github.com/betelqeyza/betel-wmi-management)) | yes (same driver) |
 | Victus 16-d0xxx | 88FA | yes, with the **stock** kernel `hp_wmi` driver | no |
 
 Check your board ID with:

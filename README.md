@@ -1,16 +1,32 @@
 # victus-control
 
-> Fork of [betelqeyza/victus-control](https://github.com/betelqeyza/victus-control) with support for non-systemd init systems (runit/Void Linux, OpenRC) and per-init-system [install tutorials](docs/README.md).
+> **This is a fork.** The original project is [betelqeyza/victus-control](https://github.com/betelqeyza/victus-control).
+> All the application code is the original authors' work (see [Credits](#credits)). This fork only adds
+> support for non-systemd init systems (runit/Void Linux, OpenRC) and [install tutorials for each init system](docs/README.md).
+> These changes have been offered upstream in [betelqeyza/victus-control#5](https://github.com/betelqeyza/victus-control/pull/5).
 
-**victus-control** is a software for HP Victus 16-s1000 laptops with fan control and RGB keyboard settings.
+**victus-control** is a software for HP Victus laptops with fan control and RGB keyboard settings.
 
-**IMPORTANT:** You need to use [my fork](https://github.com/lustryrose882/betel-wmi-management) to make this work.
+## What this fork changes
+
+- A `-Dinit_system=auto|systemd|runit|openrc|none` build option. `auto` detects your init system.
+- A runit service (`/etc/sv/victus-backend`) for Void Linux and Artix-runit.
+- An OpenRC init script (`/etc/init.d/victus-backend`) for Artix-openrc, Gentoo and Alpine.
+- Step-by-step tutorials in [docs/](docs/README.md) for systemd, runit, OpenRC and manual setups.
+- Notes for the **Victus 16-d0xxx** (board 88FA): fan control works with the stock kernel `hp_wmi` driver, with no extra driver needed. Keyboard RGB is not supported on it.
+
+## Driver requirements
+
+- **Victus 16-s1000 (board 8C9C):** you need the original author's [betel-wmi-management](https://github.com/betelqeyza/betel-wmi-management) kernel driver for fans and RGB.
+- **Victus 16-d0xxx (board 88FA):** do **not** install that driver. The stock `hp_wmi` driver in the Linux kernel already provides fan control.
+
+Check your board with `cat /sys/class/dmi/id/board_name`.
 
 ## Features
 
 - **Fan Control**: Monitor and control the fan speeds (auto and max).
 - **RGB Keyboard Settings**: Change keyboard backlighting colors, brightness and toggle on/off.
-- **Service Support**: Backend runs as a systemd service.
+- **Service Support**: Backend runs as a systemd, runit or OpenRC service.
 
 ## Requirements
 
@@ -119,3 +135,14 @@ Any contribution is welcome!!
 
 ## License
 This project is licensed under the GPL3 License. See the LICENSE file for more details.
+
+## Credits
+
+- **[betelqeyza](https://github.com/betelqeyza)** (formerly `lustryrose882`, commits as `lustyrose822`) is the original
+  author of victus-control (backend and GTK4 frontend) and of the
+  [betel-wmi-management](https://github.com/betelqeyza/betel-wmi-management) driver, and maintains
+  [betelqeyza/victus-control](https://github.com/betelqeyza/victus-control).
+- **[Apole-dev](https://github.com/Apole-dev)** (Eren) added the permanent MAX fan speed button with watchdog reset.
+- **[canelaaa-sys](https://github.com/canelaaa-sys)** added the non-systemd init support (runit, OpenRC) and the install tutorials in this fork.
+
+This fork is distributed under the same GPL-3.0 license as the original project.
