@@ -12,6 +12,7 @@
 - A `-Dinit_system=auto|systemd|runit|openrc|none` build option. `auto` detects your init system.
 - A runit service (`/etc/sv/victus-backend`) for Void Linux and Artix-runit.
 - An OpenRC init script (`/etc/init.d/victus-backend`) for Artix-openrc, Gentoo and Alpine.
+- A simpler Fan tab: one **Auto | Max** switch that applies immediately (no separate Apply button), with hover explanations. The old "Force MAX (∞)" button is now **Advanced → Keep MAX on**.
 - Step-by-step tutorials in [docs/](docs/README.md) for systemd, runit, OpenRC and manual setups.
 - Notes for the **Victus 16-d0xxx** (board 88FA): fan control works with the stock kernel `hp_wmi` driver, with no extra driver needed. Keyboard RGB is not supported on it.
 
