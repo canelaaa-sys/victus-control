@@ -42,8 +42,7 @@ Check your board with `cat /sys/class/dmi/id/board_name`.
 
 Step-by-step tutorials for each init system (systemd, runit/Void, OpenRC, NixOS, manual) are in [docs/](docs/README.md).
 
-**NixOS:** don't use the steps below. Add this repo's flake module and set
-`services.victus-control.enable = true;`. See [docs/nixos.md](docs/nixos.md).
+**On NixOS, skip steps 1–5** and follow [Installing on NixOS](#installing-on-nixos) instead.
 
 ### 1. Install Dependencies
 
@@ -123,6 +122,77 @@ To launch the frontend application, search for "Victus Control" in your DE or ru
 ```bash
 victus-control
 ```
+
+## Installing on NixOS
+
+The repo is a flake with a package and a NixOS module, `services.victus-control`.
+The module installs the app, runs `victus-backend` as a systemd service and loads
+the `hp_wmi` kernel module. You don't need meson or `ninja install`.
+
+### With flakes
+
+Add the input and the module to your system `flake.nix`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    victus-control = {
+      url = "github:canelaaa-sys/victus-control";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { nixpkgs, victus-control, ... }: {
+    nixosConfigurations.my-laptop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ./configuration.nix
+        victus-control.nixosModules.default
+      ];
+    };
+  };
+}
+```
+
+Then enable it in `configuration.nix`:
+
+```nix
+services.victus-control.enable = true;
+```
+
+### Without flakes
+
+In `configuration.nix`:
+
+```nix
+{ ... }:
+let
+  victus-control = builtins.fetchTarball "https://github.com/canelaaa-sys/victus-control/archive/main.tar.gz";
+in
+{
+  imports = [ "${victus-control}/nix/module.nix" ];
+  services.victus-control.enable = true;
+}
+```
+
+### Rebuild and run
+
+```bash
+sudo nixos-rebuild switch      # add --flake .#my-laptop if you use flakes
+systemctl status victus-backend
+victus-control
+```
+
+Logs: `journalctl -u victus-backend -f`. To try it without changing your system:
+
+```bash
+nix build github:canelaaa-sys/victus-control
+sudo ./result/bin/victus-backend   # leave running
+./result/bin/victus-control        # from another terminal
+```
+
+More detail (options, uninstall, board 8C9C notes) is in [docs/nixos.md](docs/nixos.md).
 
 ## Usage
 With victus-control, you can:
