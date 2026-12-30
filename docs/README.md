@@ -14,6 +14,7 @@ Pick the tutorial for your init system:
 | runit | Void Linux, Artix (runit) | [runit.md](runit.md) |
 | OpenRC | Artix (OpenRC), Gentoo, Alpine | [openrc.md](openrc.md) |
 | systemd | Arch, Fedora, Debian/Ubuntu, most others | [systemd.md](systemd.md) |
+| NixOS (systemd) | NixOS | [nixos.md](nixos.md) |
 | none / other | s6, dinit, sysvinit, or manual testing | [manual.md](manual.md) |
 
 Not sure which one you have? Run:

@@ -20,18 +20,31 @@ endif
 
 sysconfdir = get_option('prefix') / get_option('sysconfdir')
 
+# Service files point at the real install location (/usr/bin, /usr/local/bin, a Nix store path, ...)
+init_conf = configuration_data()
+init_conf.set('BINDIR', get_option('prefix') / get_option('bindir'))
+
 if init_system == 'systemd'
-  install_data('init/victus-backend.service',
+  configure_file(input: 'init/victus-backend.service.in',
+    output: 'victus-backend.service',
+    configuration: init_conf,
     install_dir: sysconfdir / 'systemd' / 'system')
 elif init_system == 'runit'
-  install_data('init/runit/run',
+  configure_file(input: 'init/runit/run.in',
+    output: 'run',
+    configuration: init_conf,
     install_dir: sysconfdir / 'sv' / 'victus-backend',
     install_mode: 'rwxr-xr-x')
   install_data('init/runit/log/run',
     install_dir: sysconfdir / 'sv' / 'victus-backend' / 'log',
     install_mode: 'rwxr-xr-x')
 elif init_system == 'openrc'
-  install_data('init/openrc/victus-backend',
+  # Not named 'victus-backend' in the build dir: that is the daemon binary's name.
+  openrc_script = configure_file(input: 'init/openrc/victus-backend.in',
+    output: 'victus-backend.openrc',
+    configuration: init_conf)
+  install_data(openrc_script,
+    rename: 'victus-backend',
     install_dir: sysconfdir / 'init.d',
     install_mode: 'rwxr-xr-x')
 endif

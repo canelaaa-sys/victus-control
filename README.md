@@ -2,7 +2,7 @@
 
 > **This is a fork.** The original project is [betelqeyza/victus-control](https://github.com/betelqeyza/victus-control).
 > All the application code is the original authors' work (see [Credits](#credits)). This fork only adds
-> support for non-systemd init systems (runit/Void Linux, OpenRC) and [install tutorials for each init system](docs/README.md).
+> support for non-systemd init systems (runit/Void Linux, OpenRC), a NixOS flake and module, and [install tutorials for each init system](docs/README.md).
 > These changes have been offered upstream in [betelqeyza/victus-control#5](https://github.com/betelqeyza/victus-control/pull/5).
 
 **victus-control** is a software for HP Victus laptops with fan control and RGB keyboard settings.
@@ -13,7 +13,9 @@
 - A runit service (`/etc/sv/victus-backend`) for Void Linux and Artix-runit.
 - An OpenRC init script (`/etc/init.d/victus-backend`) for Artix-openrc, Gentoo and Alpine.
 - A simpler Fan tab: one **Auto | Max** switch that applies immediately (no separate Apply button), with hover explanations. The old "Force MAX (∞)" button is now **Advanced → Keep MAX on**.
-- Step-by-step tutorials in [docs/](docs/README.md) for systemd, runit, OpenRC and manual setups.
+- NixOS support: a flake with a package and a `services.victus-control` module. See [docs/nixos.md](docs/nixos.md).
+- Service files and the desktop entry no longer hardcode `/usr/bin`, so any `--prefix` works.
+- Step-by-step tutorials in [docs/](docs/README.md) for systemd, runit, OpenRC, NixOS and manual setups.
 - Notes for the **Victus 16-d0xxx** (board 88FA): fan control works with the stock kernel `hp_wmi` driver, with no extra driver needed. Keyboard RGB is not supported on it.
 
 ## Driver requirements
@@ -34,11 +36,14 @@ Check your board with `cat /sys/class/dmi/id/board_name`.
 - **Meson**: Required for building the project.
 - **Ninja**: Used for the build process.
 - **GTK4**: The frontend is developed using GTK4.
-- **Systemd**: Backend runs as a systemd service.
+- **An init system**: systemd, runit or OpenRC to run the backend (or start it by hand).
 
 ## Installation
 
-Step-by-step tutorials for each init system (systemd, runit/Void, OpenRC, manual) are in [docs/](docs/README.md).
+Step-by-step tutorials for each init system (systemd, runit/Void, OpenRC, NixOS, manual) are in [docs/](docs/README.md).
+
+**NixOS:** don't use the steps below. Add this repo's flake module and set
+`services.victus-control.enable = true;`. See [docs/nixos.md](docs/nixos.md).
 
 ### 1. Install Dependencies
 
@@ -144,6 +149,6 @@ This project is licensed under the GPL3 License. See the LICENSE file for more d
   [betel-wmi-management](https://github.com/betelqeyza/betel-wmi-management) driver, and maintains
   [betelqeyza/victus-control](https://github.com/betelqeyza/victus-control).
 - **[Apole-dev](https://github.com/Apole-dev)** (Eren) added the permanent MAX fan speed button with watchdog reset.
-- **[canelaaa-sys](https://github.com/canelaaa-sys)** added the non-systemd init support (runit, OpenRC) and the install tutorials in this fork.
+- **[canelaaa-sys](https://github.com/canelaaa-sys)** added the non-systemd init support (runit, OpenRC), the NixOS flake and module, and the install tutorials in this fork.
 
 This fork is distributed under the same GPL-3.0 license as the original project.

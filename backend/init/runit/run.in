@@ -1,4 +1,4 @@
 #!/bin/sh
 # runit service for victus-backend (Void Linux, Artix-runit, ...)
 exec 2>&1
-exec /usr/bin/victus-backend
+exec @BINDIR@/victus-backend

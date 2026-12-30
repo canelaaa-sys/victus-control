@@ -1,5 +1,6 @@
 project('victus-control', 'cpp', 'c',
   version: '1.0',
+  meson_version: '>= 0.60',
   default_options: ['cpp_std=c++20']
 )
 

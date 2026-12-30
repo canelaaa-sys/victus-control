@@ -3,7 +3,7 @@
 
 name="victus-backend"
 description="Victus Control Backend Service"
-command="/usr/bin/victus-backend"
+command="@BINDIR@/victus-backend"
 command_background="yes"
 pidfile="/run/${RC_SVCNAME}.pid"
 output_log="/var/log/${RC_SVCNAME}.log"
